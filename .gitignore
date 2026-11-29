@@ -1,0 +1,6 @@
+# Minecraft source files used only for local verification (Mojang code, never publish)
+/ref/
+
+# IntelliJ project files
+/.idea/
+*.iml

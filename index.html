@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <!-- The page has its own dark theme; dark-mode extensions would alter the swatch colors. -->
+  <meta name="darkreader-lock">
+  <title data-i18n="app.documentTitle">Tintes para armadura de cuero · Minecraft Java</title>
+  <meta name="description" data-i18n-content="app.description" content="Escribe un color y descubre qué tintes combinar con la armadura de cuero en Minecraft Java para obtenerlo.">
+  <link rel="stylesheet" href="app/styles.css">
+  <script type="module" src="app/main.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="site-header__text">
+        <h1 data-i18n="app.title">Tintes para armadura de cuero</h1>
+        <p class="lead" data-i18n="app.lead">Escribe un color y te digo qué tintes combinar con la armadura de cuero en la mesa de crafteo para obtenerlo.</p>
+        <p class="scope" data-i18n="app.scope">Minecraft Java 1.21.1 a 26.3 · armadura de cuero, armadura de cuero para caballo y armadura de lobo</p>
+      </div>
+      <!-- Buttons are added by app/main.js, one per language in app/i18n.js. -->
+      <nav id="lang-switch" class="lang-switch" data-i18n-aria-label="lang.label" aria-label="Idioma"></nav>
+    </header>
+
+    <main>
+      <section class="card search" aria-labelledby="search-title">
+        <h2 id="search-title" class="visually-hidden" data-i18n="search.title">Buscar un color</h2>
+        <form id="search-form" novalidate>
+          <label class="field-label" for="color-input" data-i18n="search.label">Color (hex o RGB)</label>
+          <div class="search-row">
+            <input id="color-input" class="text-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   aria-describedby="color-help color-error"
+                   data-i18n-placeholder="search.placeholder" placeholder="#A6352D o 166, 53, 45">
+            <input id="color-picker" class="picker" type="color" value="#a6352d"
+                   data-i18n-aria-label="search.picker" aria-label="Elegir un color">
+            <button class="button" type="submit" data-i18n="search.submit">Buscar</button>
+          </div>
+          <p id="color-help" class="help" data-i18n="search.help">Ejemplos: #A6352D, A6352D, #A63, 166 53 45 o rgb(166, 53, 45).</p>
+          <p id="color-error" class="error" hidden></p>
+        </form>
+        <div class="examples">
+          <span class="examples__label" data-i18n="examples.label">Prueba:</span>
+          <div id="examples" class="examples__list"></div>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" data-kind="loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <span data-i18n="status.loading">Preparando el buscador… (la primera vez tarda un momento)</span>
+      </p>
+
+      <section id="results" class="results" aria-live="polite"></section>
+
+      <section class="card notes" aria-labelledby="notes-title">
+        <h2 id="notes-title" data-i18n="notes.title">Notas</h2>
+        <ul>
+          <li data-i18n="notes.texture">En el juego la armadura se ve algo distinta a estas muestras, porque la textura del cuero se mezcla con el color.</li>
+          <li data-i18n="notes.tooltip">Para comprobar el color exacto, activa los consejos avanzados con F3+H: el tooltip de la pieza muestra «Color: #RRGGBB».</li>
+          <li data-i18n="notes.order">La posición de los tintes en la cuadrícula no importa. En las recetas de 2 pasos sí importa en qué paso va cada tinte.</li>
+          <li data-i18n="notes.grid">Hasta 3 tintes caben en la cuadrícula 2×2 del inventario; de 4 a 8 hace falta la mesa de crafteo.</li>
+          <li data-i18n="notes.delta">ΔE mide qué tan distinto se ve un color del que pediste (distancia OKLab × 100). Por debajo de 2 la diferencia es difícil de notar.</li>
+          <li data-i18n="notes.cheaper">Si una receta con menos tintes da un color casi igual al de la más precisa (a menos de 1 de ΔE de él, y a menos de 0,5 de ΔE más del color pedido), se muestra primero y la más precisa queda como alternativa.</li>
+          <li data-i18n="notes.steps">La herramienta busca recetas de hasta 2 pasos. Con 3 o más pasos se pueden lograr algunos tonos más, pero quedan a una diferencia imperceptible de los de 2 pasos y normalmente gastan más tintes. Los colores muy oscuros o muy saturados (como #000000 o #00FF00) no se pueden lograr con ningún número de pasos.</li>
+          <li data-i18n="notes.version">Válido para Minecraft: Java Edition 1.21.1 a 26.3. Las versiones anteriores no están verificadas.</li>
+          <li data-i18n="notes.items">Sirve para las cuatro piezas de armadura de cuero, la armadura de cuero para caballo y la armadura de lobo.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="footer.disclaimer">Herramienta no oficial, sin relación con Mojang ni Microsoft. Los tintes se muestran como colores planos, no con texturas del juego.</p>
+    </footer>
+  </div>
+  <noscript><p class="noscript">Esta herramienta necesita JavaScript. · This tool needs JavaScript.</p></noscript>
+  <script>
+    // Fallback when app/main.js never runs (modules don't load from file://, or
+    // the browser is too old): replace the endless spinner with a message.
+    // Plain script with its own texts, because the i18n modules may not load.
+    // Picks the language like app/main.js: ?lang=, saved choice, browser.
+    (function () {
+      var texts = {
+        es: {
+          file: 'Esta página no funciona abierta como archivo local. Ábrela desde un servidor web, por ejemplo GitHub Pages.',
+          failed: 'No se pudo cargar el buscador. Recarga la página o prueba con un navegador actualizado.'
+        },
+        en: {
+          file: 'This page does not work when opened as a local file. Open it from a web server, for example GitHub Pages.',
+          failed: 'The search could not load. Reload the page or try an up-to-date browser.'
+        }
+      };
+      var saved = null;
+      try { saved = localStorage.getItem('leather-dye-finder.lang'); } catch (e) {}
+      var wanted = [new URLSearchParams(location.search).get('lang'), saved].concat(navigator.languages || [navigator.language]);
+      var lang = 'es';
+      for (var i = 0; i < wanted.length; i++) {
+        var base = String(wanted[i] || '').toLowerCase().split('-')[0];
+        if (texts[base]) { lang = base; break; }
+      }
+      function fail(key) {
+        if (document.documentElement.hasAttribute('data-app')) return;
+        var status = document.getElementById('status');
+        status.setAttribute('data-kind', 'error');
+        status.textContent = texts[lang][key];
+      }
+      if (location.protocol === 'file:') fail('file');
+      else setTimeout(function () { fail('failed'); }, 10000);
+    })();
+  </script>
+</body>
+</html>

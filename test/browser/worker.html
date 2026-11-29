@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worker smoke test</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; }
+    pre { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Worker smoke test</h1>
+  <p>Serve the project root with any static server and open <code>/test/browser/worker.html</code>.
+    It checks that the engine runs in a worker and that the main thread stays responsive meanwhile.</p>
+  <pre id="out">Running…</pre>
+  <script type="module">
+    import { createDyeClient } from '../../src/client.js';
+    import { DYES, toHex } from '../../src/leather-dye.js';
+
+    const out = document.getElementById('out');
+    const log = (line) => { out.textContent += `\n${line}`; };
+    out.textContent = '';
+
+    // Longest gap between main-thread tasks, measured with a MessageChannel
+    // ping loop. (requestAnimationFrame pauses in hidden tabs, which would
+    // look like a freeze.)
+    let last = performance.now();
+    let worstGap = 0;
+    let running = true;
+    const channel = new MessageChannel();
+    channel.port1.onmessage = () => {
+      const now = performance.now();
+      worstGap = Math.max(worstGap, now - last);
+      last = now;
+      if (running) channel.port2.postMessage(0);
+    };
+    channel.port2.postMessage(0);
+
+    const names = (dyes) => dyes.map((i) => DYES[i].id).join(' + ');
+    const client = createDyeClient();
+    const buildMs = await client.ready;
+    log(`worker ready in ${buildMs.toFixed(0)} ms`);
+
+    const r = await client.find(0xA6352D);
+    log(`#A6352D 1 step: ${names(r.oneStep.dyes)} -> ${toHex(r.oneStep.color)} (dE ${r.oneStep.deltaE.toFixed(3)})`);
+    const [s1, s2] = r.twoStep.recipe.steps;
+    log(`#A6352D 2 steps (${r.twoStep.recipe.total} dyes): ${names(s1.dyes)} -> ${toHex(s1.color)}, then ${names(s2.dyes)} -> ${toHex(s2.color)}`);
+
+    let seed = 4242;
+    const random = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) & 0xFFFFFF;
+    const times = [];
+    for (let i = 0; i < 100; i++) {
+      const start = performance.now();
+      await client.find(random());
+      times.push(performance.now() - start);
+    }
+    times.sort((a, b) => a - b);
+    log(`100 random queries via worker: median ${times[50].toFixed(0)} ms, p95 ${times[95].toFixed(0)} ms, max ${times[99].toFixed(0)} ms`);
+    running = false;
+    log(`longest main-thread block during all of the above: ${worstGap.toFixed(0)} ms`);
+    client.terminate();
+    log('DONE');
+  </script>
+</body>
+</html>

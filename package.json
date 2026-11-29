@@ -1,0 +1,13 @@
+{
+  "name": "leather-dye-finder",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Finds dye recipes for leather armor colors in Minecraft Java Edition 1.21.1 – 26.3",
+  "scripts": {
+    "test": "node --test",
+    "golden": "java tools/GoldenVectors.java",
+    "oracle": "java -Xmx8g tools/TwoStepOracle.java",
+    "measure": "node --expose-gc tools/measure.mjs"
+  }
+}
