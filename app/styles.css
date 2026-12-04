@@ -338,6 +338,116 @@ code {
   color: var(--muted);
 }
 
+/* Game textures */
+
+.textures {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.textures .help {
+  margin: 0;
+  max-width: 75ch;
+}
+
+.textures__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.textures__actions .button {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+}
+
+.button--secondary {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.textures__status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.textures__status:empty {
+  display: none;
+}
+
+.textures__status[data-kind="error"] {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* Dyed armor preview. The slot colors are the inventory's, so the icons are
+   seen against the background they have in game, on either theme. */
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+
+.preview__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.slot {
+  display: inline-grid;
+  place-items: center;
+  padding: 3px;
+  background: #8b8b8b;
+  box-shadow: inset 2px 2px #373737, inset -2px -2px #ffffff;
+}
+
+.slot canvas,
+.preview__worn canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.slot canvas {
+  width: 48px;
+  height: 48px;
+}
+
+.preview--small .slot {
+  padding: 2px;
+}
+
+.preview--small .slot canvas {
+  width: 32px;
+  height: 32px;
+}
+
+.preview__worn {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.preview__worn canvas {
+  width: 48px;
+  height: 96px;
+  padding: 4px;
+  background: #8b8b8b;
+  box-sizing: content-box;
+}
+
+.preview__worn figcaption {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 /* Status */
 
 .status {
@@ -670,6 +780,11 @@ code {
     grid-template-columns: 260px 1fr;
     align-items: start;
   }
+}
+
+.suggestion__visual {
+  display: grid;
+  gap: 10px;
 }
 
 .suggestion__rank {

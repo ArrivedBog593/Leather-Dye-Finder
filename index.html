@@ -45,6 +45,18 @@
         </div>
       </section>
 
+      <section class="card textures" aria-labelledby="textures-title">
+        <h2 id="textures-title" data-i18n="textures.title">Vista previa con las texturas del juego</h2>
+        <p class="help" data-i18n="textures.lead">Elige el .jar de tu versión de Minecraft (por ejemplo %APPDATA%\.minecraft\versions\1.21.1\1.21.1.jar) o un paquete de recursos .zip para ver la armadura teñida como en el juego. El archivo se lee en tu navegador y no se sube a ningún sitio; solo se guardan las texturas de la armadura de cuero.</p>
+        <div class="textures__actions">
+          <button id="texture-load" class="button" type="button" data-i18n="textures.load">Cargar texturas de mi Minecraft</button>
+          <button id="texture-clear" class="button button--secondary" type="button" data-i18n="textures.clear" hidden>Borrar texturas</button>
+          <!-- Opened by #texture-load; app/main.js reads the chosen file locally. -->
+          <input id="texture-file" type="file" accept=".jar,.zip" hidden>
+        </div>
+        <p id="texture-status" class="textures__status" role="status"></p>
+      </section>
+
       <p id="status" class="status" role="status" data-kind="loading">
         <span class="spinner" aria-hidden="true"></span>
         <span data-i18n="status.loading">Preparando el buscador… (la primera vez tarda un momento)</span>
@@ -55,7 +67,8 @@
       <section class="card notes" aria-labelledby="notes-title">
         <h2 id="notes-title" data-i18n="notes.title">Notas</h2>
         <ul>
-          <li data-i18n="notes.texture">En el juego la armadura se ve algo distinta a estas muestras, porque la textura del cuero se mezcla con el color.</li>
+          <li data-i18n="notes.texture">En el juego la armadura se ve más oscura que estas muestras planas: el color se multiplica por la textura gris del cuero, así que ningún píxel tiene exactamente el color de la receta. Carga las texturas de tu Minecraft para verla como en el juego.</li>
+          <li data-i18n="notes.preview">Los íconos del inventario se calculan como en el juego: cada píxel gris × color / 255, con la capa _overlay encima sin teñir. La armadura puesta es aproximada, porque en el mundo la iluminación la oscurece. La armadura de caballo cambió de textura en versiones recientes, así que se ve distinta según la versión que cargues.</li>
           <li data-i18n="notes.tooltip">Para comprobar el color exacto, activa los consejos avanzados con F3+H: el tooltip de la pieza muestra «Color: #RRGGBB».</li>
           <li data-i18n="notes.order">La posición de los tintes en la cuadrícula no importa. En las recetas de 2 pasos sí importa en qué paso va cada tinte.</li>
           <li data-i18n="notes.grid">Hasta 3 tintes caben en la cuadrícula 2×2 del inventario; de 4 a 8 hace falta la mesa de crafteo.</li>
@@ -69,7 +82,7 @@
     </main>
 
     <footer class="site-footer">
-      <p data-i18n="footer.disclaimer">Herramienta no oficial, sin relación con Mojang ni Microsoft. Los tintes se muestran como colores planos, no con texturas del juego.</p>
+      <p data-i18n="footer.disclaimer">Herramienta no oficial, sin relación con Mojang ni Microsoft. La página no incluye texturas del juego: la vista previa usa las de tu propia copia de Minecraft.</p>
     </footer>
   </div>
   <noscript><p class="noscript">Esta herramienta necesita JavaScript. · This tool needs JavaScript.</p></noscript>
